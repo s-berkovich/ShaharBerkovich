@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet gallery: the work speaks, the site stays out of the way
+   IDEA a sketchbook opened by its owner's signature
+   PICTURE the signature drawing itself on a blank page, then large frames for the work
+   COLOUR white page, ink black, soft grey skeletons, one ink-blue accent for links
+   TYPE Hanken Grotesk light for titles, regular for text
+   LAYOUT splash full screen; then film, series, comics grid, featured flip-book comic in wide bands; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#141416,#eeeeec);--soft:light-dark(#6b6d73,#9c9ea4);--sk:light-dark(#eceef1,#222327);--sk2:light-dark(#f6f7f9,#2b2c31);--rule:light-dark(#e6e7ea,#2a2b30);--acc:light-dark(#2348d8,#8ea6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:300;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+/* Skeleton = a slot waiting for your image. Replace each .sk with <img src="..." alt="...">. */
+.sk{position:relative;background:var(--sk);border-radius:6px;overflow:hidden;display:grid;place-items:center;color:var(--soft);font-size:14px}
+.sk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,var(--sk2) 50%,transparent 70%);background-size:220% 100%;animation:sh 1.8s linear infinite}
+.sk span{position:relative;z-index:1}
+@keyframes sh{from{background-position:120% 0}to{background-position:-120% 0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#splash{position:fixed;inset:0;z-index:20;background:#ffffff;display:grid;place-items:center;cursor:pointer;transition:opacity .7s ease,visibility .7s}
+#splash.out{opacity:0;visibility:hidden}
+#splash video{width:min(720px,92vw);height:auto;display:block;border:0;outline:0;clip-path:inset(3px);filter:brightness(1.03) contrast(1.04)}
+#skip{position:absolute;bottom:24px;right:24px;min-height:44px;padding:0 16px;border:0;background:none;color:#6b6d73;font:inherit;cursor:pointer}
+#skip:focus-visible{outline:2px solid #2348d8}
+</style>
+<div id="splash" aria-label="Signature intro">
+  <video id="sigvid" src="media/signature.mp4" muted playsinline preload="auto" aria-label="Shahar Berkovich signature"></video>
+  <button id="skip" type="button">Skip</button>
+</div>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding:8px max(5vw,16px)}
+nav .logo{margin-inline-end:auto;display:block;padding:6px 0;background:none;border:0;cursor:pointer;color:var(--ink)}
+nav .logo img{width:clamp(170px,18vw,230px);height:auto;display:block}
+:root[data-theme=dark] nav .logo img{filter:invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav .logo img{filter:invert(1)}}
+nav a{text-decoration:none;color:var(--ink);padding:10px 0}
+@media(max-width:480px){nav .wrap{gap:4px 12px;flex-wrap:nowrap}nav .logo img{width:112px}nav a{font-size:14px}.poster .play{min-height:44px;padding:0 16px 0 12px;font-size:14px}}
+nav a:hover,nav a:focus-visible{color:var(--acc)}
+</style>
+<nav><div class="wrap">
+  <button class="logo" id="replay" type="button" aria-label="Replay signature intro"><img src="media/name.png" alt="Shahar Berkovich"></button>
+  <a href="#film">Film</a><a href="#series">Series</a><a href="#nonogram">Book</a><a href="about.html">About</a>
+</div></nav>
+
+<style>
+.film h2{font-size:clamp(40px,6vw,72px)}
+.film .head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:28px}
+.film .head p{margin:0;color:var(--soft);font-size:18px}
+.film .label{font-size:14px;font-weight:600;color:var(--soft);margin:0 0 10px}
+.player{aspect-ratio:16/9;width:100%}
+.credits{display:flex;flex-wrap:wrap;gap:6px 28px;margin:-8px 0 22px;font-size:14px}
+.credits div{display:flex;gap:6px;flex-wrap:wrap}
+.credits dt{color:var(--soft)}
+.credits dd{margin:0;font-weight:600}
+.credits div:first-child dd{font-weight:600}
+.tagline{font-size:clamp(19px,2vw,22px)!important;color:var(--ink)!important;line-height:1.35}
+.poster{position:relative;display:block;border-radius:6px;overflow:hidden;color:#fff;text-decoration:none}
+.poster>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.poster:hover>img{transform:scale(1.02)}
+.poster .play{background:rgba(20,20,22,.55)!important;position:absolute;left:clamp(12px,3vw,32px);bottom:clamp(12px,3vw,32px);display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 16px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);font-weight:600;white-space:nowrap}
+.poster .play svg{width:26px;height:26px}
+.poster:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.sub{margin-top:clamp(40px,5vw,64px)}
+.sub h3{font-size:28px;margin-bottom:16px}
+.boards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.boards .sk{aspect-ratio:16/9}
+.subhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}
+.subhead h3{margin:0}
+.count{font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.car{position:relative;container-type:inline-size;--w:min(980px,72cqw)}
+.track{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px calc((100cqw - var(--w))/2);scrollbar-width:none;outline:0}
+.track::-webkit-scrollbar{display:none}
+.track:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+.track figure{flex:0 0 var(--w);margin:0 calc(var(--w) * -.05);scroll-snap-align:center;transform:scale(.7);opacity:.28;transition:transform .35s ease,opacity .35s ease;cursor:pointer}
+.track figure.on{transform:scale(1);opacity:1;cursor:zoom-in}
+.track img{display:block;width:100%;height:auto;aspect-ratio:2480/1233;object-fit:cover;border-radius:4px;background:var(--sk);box-shadow:0 10px 30px -14px rgba(0,0,0,.45)}
+.track figcaption{font-size:14px;color:var(--soft);margin-top:8px;font-variant-numeric:tabular-nums}
+.cnav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid var(--rule);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px -6px rgba(0,0,0,.3)}
+.cnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cnav:hover,.cnav:focus-visible{border-color:var(--ink)}
+.track.jump figure{transition:none}
+.prev{left:max(0px,calc((100cqw - var(--w))/2 - 64px))}.next{right:max(0px,calc((100cqw - var(--w))/2 - 64px))}
+.hint{font-size:14px;color:var(--soft);text-align:center;margin:6px 0 0}
+#lb{position:fixed;inset:0;z-index:15;background:rgba(10,10,12,.94);display:none;place-items:center;padding:56px 16px}
+#lb.open{display:grid}
+#lb img{max-width:min(1800px,100%);max-height:calc(100vh - 140px);width:auto;height:auto;border-radius:4px;background:#fff}
+#lb .lbcap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#c9cad0;font-size:15px;font-variant-numeric:tabular-nums}
+#lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer}
+#lb button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#lb button:hover,#lb button:focus-visible{background:rgba(255,255,255,.2)}
+#lbx{top:14px;right:14px}#lbp{left:14px;top:50%;transform:translateY(-50%)}#lbn{right:14px;top:50%;transform:translateY(-50%)}
+@media(max-width:760px){.car{--w:86cqw}.cnav{display:none}.track figure{transform:scale(.86)}}
+.chars{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
+.chars .sk{aspect-ratio:3/4}
+.chars .sk:first-child{aspect-ratio:auto;min-height:100%}
+@media(max-width:760px){.film .head{grid-template-columns:1fr}.boards{grid-template-columns:repeat(2,minmax(0,1fr))}.chars{grid-template-columns:repeat(2,minmax(0,1fr))}.chars .sk:first-child{grid-column:1/-1;aspect-ratio:16/10}}
+</style>
+<section class="band film" id="film"><div class="wrap">
+  <div class="head">
+    <div><p class="label">3rd-year film</p><h2>The Dawn</h2></div>
+    <p class="tagline">The Sun overslept, and the whole world is waiting.</p>
+  </div>
+  <dl class="credits">
+    <div><dt>Solo film</dt><dd>Story, storyboard, design and animation by Shahar Berkovich</dd></div>
+    <div><dt>Sound design &amp; mix</dt><dd>Efi Hochwald</dd></div>
+    <div><dt>Original music</dt><dd>Amos Strauss</dd></div>
+  </dl>
+  <a class="player poster" href="https://youtu.be/ltZfY747k6g" target="_blank" rel="noopener" aria-label="Watch The Dawn on YouTube">
+    <img src="media/the-dawn-poster.jpg" alt="The Sun juggling coffee and milk in space, from The Dawn" width="1600" height="900">
+    <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Watch the film · 2 min</span>
+  </a>
+
+  <div class="sub">
+    <div class="subhead"><h3>Storyboard</h3><span class="count" id="bcount" aria-live="polite">1 / 5</span></div>
+    <div class="car">
+      <button class="cnav prev" id="bprev" type="button" aria-label="Previous sheet"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="track" id="track" tabindex="0" aria-label="The Dawn storyboard, 5 sheets"></div>
+      <button class="cnav next" id="bnext" type="button" aria-label="Next sheet"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="hint">Click the centre sheet to enlarge · arrow keys or swipe to move</p>
+  </div>
+
+</div></section>
+
+<style>
+.series{border-top:1px solid var(--rule)}
+.series .head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:28px}
+.series .label{font-size:14px;font-weight:600;color:var(--soft);margin:0 0 10px}
+.series h2{font-size:clamp(40px,6vw,72px)}
+.series h2 .pre{display:block;font-size:.5em;font-weight:400;letter-spacing:-.01em;margin-bottom:4px}
+.series .log{font-size:clamp(19px,2vw,22px);line-height:1.35;margin:0}
+.series .credits{margin:-8px 0 22px}
+.shot{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:6px;overflow:hidden}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .5s ease}
+.shot:hover img{transform:scale(1.015)}
+.shot:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.premise{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px 48px;align-items:center;margin-top:clamp(40px,5vw,64px)}
+.premise h3{font-size:28px;margin-bottom:12px}
+.premise p{margin:0 0 12px;font-size:17px;max-width:34em}
+.series .sub h3{font-size:28px;margin-bottom:16px}
+@media(max-width:760px){.series .head,.premise{grid-template-columns:1fr}}
+</style>
+<section class="band series" id="series"><div class="wrap">
+  <div class="head">
+    <div><p class="label">Series concept · Ages 8–12</p><h2><span class="pre">Italo Serra</span>The Wooden Leg Boy</h2></div>
+    <p class="log">A boy who lost his leg in the war hears the story of Pinocchio, and sets out to become whole again.</p>
+  </div>
+  <dl class="credits">
+    <div><dt>Created by</dt><dd>Shahar Berkovich</dd></div>
+    <div><dt>Development</dt><dd>Story, world and character design</dd></div>
+  </dl>
+  <button class="shot" type="button" data-set="series" data-i="0"><img src="media/series/key-art.jpg" alt="Key art: Italo walks down an Italian street on his wooden leg, with the series logo above" width="2400" height="1350"></button>
+
+  <div class="premise">
+    <div>
+      <h3>Premise</h3>
+      <p>Italy, after World War I. Italo Serra is eleven, and the war took his right leg.</p>
+      <p>In the hospital he hears the story of Pinocchio, the wooden boy who became real. So Italo sets out on a journey, hoping his wooden leg can become real too, just like before.</p>
+    </div>
+    <button class="shot" type="button" data-set="series" data-i="1"><img src="media/series/world.jpg?v=22" alt="Italo, Isabella, Sergeant and Marshall walking through an Italian town" width="2400" height="1350" loading="lazy"></button>
+  </div>
+
+  <div class="sub">
+    <h3>Characters</h3>
+    <button class="shot" type="button" data-set="series" data-i="2"><img src="media/series/characters.jpg?v=22" alt="Character lineup: Isabella, Sergeant, Marshall, Italo and the Padron" width="2400" height="1350" loading="lazy"></button>
+  </div>
+</div></section>
+
+
+<style>
+.feat{background:var(--sk2)}
+.feat .head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:28px}
+.feat .label{font-size:14px;font-weight:600;color:var(--soft);margin:0 0 10px}
+.feat h2{font-size:clamp(40px,6vw,72px)}
+.feat .log{font-size:clamp(19px,2vw,22px);line-height:1.35;margin:0}
+.feat .credits{margin:-8px 0 26px}
+.book{position:relative;width:min(100%,1120px);margin:0 auto;aspect-ratio:2/1;perspective:2600px;cursor:pointer;outline:0;box-shadow:0 26px 50px -28px rgba(0,0,0,.55)}
+.book:focus-visible{outline:3px solid var(--acc);outline-offset:6px}
+.pg,.leaf{position:absolute;top:0;width:50%;height:100%}
+.pg{overflow:hidden;background:#fff}
+.pg.l{left:0}.pg.r{left:50%}
+.leaf{left:50%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.25,1)}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;overflow:hidden;background:#fff;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{transform:rotateY(180deg)}
+.book img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.face.front::after,.pg.r::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.14),transparent 7%);pointer-events:none}
+.face.back::after,.pg.l::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(0,0,0,.14),transparent 7%);pointer-events:none}
+.bookbar{display:flex;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap;margin-top:22px}
+.bookbar .count{min-width:9em;text-align:center}
+.round{width:48px;height:48px;border-radius:50%;border:1px solid var(--rule);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.round svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.round:hover,.round:focus-visible{border-color:var(--ink)}
+.round:disabled{opacity:.3;cursor:default}
+.textbtn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.textbtn:hover,.textbtn:focus-visible{border-color:var(--ink)}
+@media(max-width:760px){.feat .head{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.leaf{transition:none}}
+</style>
+<section class="band feat" id="nonogram"><div class="wrap">
+  <div class="head">
+    <div><p class="label">Illustrated story · Chapters 1–4</p><h2>Nonogram</h2></div>
+    <p class="log">Emil, an illustrator of nonogram puzzles, sees his whole life in black and white, until he meets someone who brings color into it.</p>
+  </div>
+  <dl class="credits"><div><dt>Written and illustrated by</dt><dd>Shahar Berkovich</dd></div></dl>
+  <div class="book" id="book" tabindex="0" role="region" aria-label="Nonogram, flip book. Use the arrow keys to turn pages.">
+    <div class="pg l"><img src="media/comic/p0-l.jpg?v=21" alt=""></div>
+    <div class="pg r"><img src="media/comic/p4-r.jpg?v=21" alt=""></div>
+  </div>
+  <div class="bookbar">
+    <button class="round" id="bkprev" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span class="count" id="bkcount" aria-live="polite">Cover</span>
+    <button class="round" id="bknext" type="button" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="textbtn" id="bkzoom" type="button">Enlarge</button>
+  </div>
+</div></section>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image">
+  <img id="lbimg" alt="">
+  <button id="lbx" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button id="lbp" type="button" aria-label="Previous sheet"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="lbn" type="button" aria-label="Next sheet"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <p class="lbcap" id="lbcap"></p>
+</div>
+
+<style>
+footer{border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+footer p{margin:0;color:var(--soft);font-size:14px}
+footer a{color:var(--acc);text-decoration:none;padding-block:10px}
+footer .fl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.soc{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px!important;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink)!important;font-weight:600;font-size:15px}
+.soc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.soc:hover,.soc:focus-visible{background:var(--ink);color:var(--bg)!important}
+</style>
+<footer class="band"><div class="wrap">
+  <p>© 2026 Shahar Berkovich · Story artist</p>
+  <div class="fl">
+    <a class="soc" href="https://www.linkedin.com/in/shahar-berkovich/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12h18"/></svg><span>LinkedIn</span></a>
+    <a class="soc" href="https://www.instagram.com/shaharsmarker/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg><span>Instagram</span></a>
+    <a href="about.html">About me →</a>
+  </div>
+</div></footer>
+
+<script>
+{
+// On the real hosted site (not inside a preview frame), play the film in the page.
+const poster=document.querySelector('.poster');
+if (poster && window.self === window.top && location.protocol.startsWith('http')) {
+  poster.addEventListener('click', e => {
+    e.preventDefault();
+    const f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/ltZfY747k6g?autoplay=1&rel=0';
+    f.title='The Dawn'; f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true;
+    f.className='player'; f.style.cssText='border:0;border-radius:6px;display:block';
+    poster.replaceWith(f);
+  });
+}
+// Storyboard carousel: loops both ways (clones at each end, swapped for the real sheet once the scroll settles)
+const N=5, K=2, track=document.getElementById('track'), bcount=document.getElementById('bcount');
+const src=i=>`media/boards/sheet-${i+1}.jpg?v=13`;
+const cap=i=>`Panels ${i*12+1}–${i*12+12}`;
+const mod=i=>((i%N)+N)%N;
+const order=[...Array.from({length:K},(_,k)=>N-K+k), ...Array.from({length:N},(_,i)=>i), ...Array.from({length:K},(_,k)=>k)];
+track.innerHTML=order.map((i,p)=>`<figure data-i="${i}" data-p="${p}"${p<K||p>=K+N?' aria-hidden="true"':''}><img src="${src(i)}" alt="The Dawn storyboard, ${cap(i).toLowerCase()}" width="2480" height="1233" draggable="false"><figcaption>${cap(i)}</figcaption></figure>`).join('');
+const figs=[...track.children]; let pos=K, raf=0, settle=0, target=null, tt=0;
+const bprev=document.getElementById('bprev'), bnext=document.getElementById('bnext');
+const left=p=>figs[p].offsetLeft-(track.clientWidth-figs[p].offsetWidth)/2;
+const setOn=p=>{ figs.forEach(f=>f.classList.remove('on')); pos=p; figs[p].classList.add('on'); const i=+figs[p].dataset.i; if(figs[K+i]!==figs[p]) figs[K+i].classList.add('on'); bcount.textContent=`${i+1} / ${N}`; };
+const jump=p=>{ track.classList.add('jump'); track.scrollTo({left:left(p),behavior:'auto'}); setOn(p); requestAnimationFrame(()=>requestAnimationFrame(()=>track.classList.remove('jump'))); };
+const fix=()=>{ if(pos<K||pos>=K+N) jump(K+mod(+figs[pos].dataset.i)); };
+const go=(p,smooth=true)=>{ if(pos<K||pos>=K+N){ jump(K+mod(+figs[pos].dataset.i)); p=pos+(p>pos?1:p<pos?-1:0); }
+  p=Math.max(0,Math.min(figs.length-1,p)); target=p; clearTimeout(tt); tt=setTimeout(()=>{target=null;fix()},900);
+  track.scrollTo({left:left(p),behavior:smooth&&!reduce?'smooth':'auto'}); setOn(p); if(!smooth||reduce) fix(); };
+const nearest=()=>{ const c=track.scrollLeft+track.clientWidth/2; let b=0,d=1e9; figs.forEach((f,p)=>{const m=Math.abs(f.offsetLeft+f.offsetWidth/2-c); if(m<d){d=m;b=p}}); return b; };
+track.addEventListener('scroll',()=>{ cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{ const n=nearest(); if(target!==null){ if(n===target) target=null; } else if(n!==pos) setOn(n); });
+  clearTimeout(settle); settle=setTimeout(()=>{ if(target===null) fix(); },160); },{passive:true});
+bprev.addEventListener('click',()=>go(pos-1)); bnext.addEventListener('click',()=>go(pos+1));
+track.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){e.preventDefault();go(pos+1)} if(e.key==='ArrowLeft'){e.preventDefault();go(pos-1)} if(e.key==='Enter') openLb(+figs[pos].dataset.i); });
+track.addEventListener('click',e=>{ const f=e.target.closest('figure'); if(!f) return; const p=+f.dataset.p; if(p===pos) openLb(+f.dataset.i); else go(p); });
+const ro=new ResizeObserver(()=>jump(K+mod(+figs[pos].dataset.i))); ro.observe(track);
+jump(K);
+
+// Lightbox
+const lb=document.getElementById('lb'), lbimg=document.getElementById('lbimg'), lbcap=document.getElementById('lbcap');
+let li=0, lastFocus=null;
+const sets={
+  boards:Array.from({length:N},(_,i)=>({src:src(i),alt:`The Dawn storyboard, ${cap(i).toLowerCase()}`,cap:cap(i)})),
+  series:[...document.querySelectorAll('#series .shot img')].map((im,i)=>({src:im.getAttribute('src'),alt:im.alt,cap:['Key art','The world','Characters'][i]}))
+};
+let setName='boards';
+const showLb=i=>{ const S=sets[setName]; li=((i%S.length)+S.length)%S.length; const it=S[li]; lbimg.src=it.src; lbimg.alt=it.alt; lbcap.textContent=`${it.cap} · ${li+1} / ${S.length}`; };
+function openLb(i,name='boards'){ setName=name; lastFocus=document.activeElement; showLb(i); lb.classList.add('open'); document.body.style.overflow='hidden'; document.getElementById('lbx').focus(); }
+const closeLb=()=>{ lb.classList.remove('open'); document.body.style.overflow=''; if(setName==='boards') jump(K+li); if(lastFocus) lastFocus.focus(); };
+document.querySelectorAll('#series .shot').forEach(b=>b.addEventListener('click',()=>openLb(+b.dataset.i,'series')));
+document.getElementById('lbx').addEventListener('click',closeLb);
+document.getElementById('lbp').addEventListener('click',()=>showLb(li-1));
+document.getElementById('lbn').addEventListener('click',()=>showLb(li+1));
+lb.addEventListener('click',e=>{ if(e.target===lb) closeLb(); });
+document.addEventListener('keydown',e=>{ if(!lb.classList.contains('open')) return; if(e.key==='Escape') closeLb(); if(e.key==='ArrowRight') showLb(li+1); if(e.key==='ArrowLeft') showLb(li-1); });
+let tx=null; lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{ if(tx===null) return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>40) showLb(li+(dx<0?1:-1)); tx=null; });
+
+// Nonogram flip book
+const book=document.getElementById('book'), S=5, P=k=>side=>`media/comic/p${k}-${side}.jpg?v=21`;
+const leaves=[];
+for(let i=0;i<S-1;i++){ const d=document.createElement('div'); d.className='leaf'; d.style.zIndex=10+(S-1-i);
+  d.innerHTML=`<div class="face front"><img src="${P(i)('r')}" alt="" ${i?'loading="lazy"':''}></div><div class="face back"><img src="${P(i+1)('l')}" alt="" loading="lazy"></div>`;
+  book.appendChild(d); leaves.push(d); }
+let bk=0;
+const bkcount=document.getElementById('bkcount'), bkprev=document.getElementById('bkprev'), bknext=document.getElementById('bknext');
+const bkLabel=k=>k===0?'Cover':`Pages ${2*k-1}–${2*k} · ${k} / ${S-1}`;
+const bkUpdate=()=>{ bkcount.textContent=bkLabel(bk); bkprev.disabled=bk===0; bknext.disabled=bk===S-1; };
+const settleZ=(leaf,z)=>{ const done=()=>{ leaf.style.zIndex=z; leaf.removeEventListener('transitionend',done); }; leaf.addEventListener('transitionend',done); if(reduce) done(); };
+const bkNext=()=>{ if(bk>=S-1) return; const l=leaves[bk]; l.style.zIndex=60; l.classList.add('flipped'); settleZ(l,20+bk); bk++; bkUpdate(); };
+const bkPrev=()=>{ if(bk<=0) return; bk--; const l=leaves[bk]; l.style.zIndex=60; l.classList.remove('flipped'); settleZ(l,10+(S-1-bk)); bkUpdate(); };
+bknext.addEventListener('click',bkNext); bkprev.addEventListener('click',bkPrev);
+book.addEventListener('click',e=>{ const r=book.getBoundingClientRect(); (e.clientX-r.left>r.width/2)?bkNext():bkPrev(); });
+book.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){e.preventDefault();bkNext()} if(e.key==='ArrowLeft'){e.preventDefault();bkPrev()} });
+let bx=null; book.addEventListener('touchstart',e=>{bx=e.touches[0].clientX},{passive:true});
+book.addEventListener('touchend',e=>{ if(bx===null) return; const dx=e.changedTouches[0].clientX-bx; if(Math.abs(dx)>40){ dx<0?bkNext():bkPrev(); } bx=null; });
+sets.comic=Array.from({length:S},(_,k)=>({src:`media/comic/spread-${k}.jpg?v=21`,alt:`Nonogram, ${k?`pages ${2*k-1} to ${2*k}`:'cover'}`,cap:k?`Pages ${2*k-1}–${2*k}`:'Cover'}));
+document.getElementById('bkzoom').addEventListener('click',()=>openLb(bk,'comic'));
+bkUpdate();
+
+
+const splash = document.getElementById('splash');
+const vid = document.getElementById('sigvid');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timer;
+const hide = () => { clearTimeout(timer); vid.pause(); splash.classList.add('out'); };
+const show = () => {
+  splash.classList.remove('out');
+  clearTimeout(timer);
+  if (reduce) { vid.currentTime = 4.1; timer = setTimeout(hide, 1200); return; }
+  vid.currentTime = 0;
+  vid.play().catch(() => { vid.currentTime = 4.1; });
+  timer = setTimeout(hide, 7000);
+};
+vid.addEventListener('ended', () => { timer = setTimeout(hide, 300); });
+splash.addEventListener('click', hide);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+document.getElementById('replay').addEventListener('click', () => { scrollTo(0,0); show(); });
+show();
+}
+</script>
+</body>
+</html>

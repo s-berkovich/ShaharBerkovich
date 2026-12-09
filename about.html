@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Shahar Berkovich</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE same quiet gallery as the portfolio, with one playful reveal
+   IDEA a camera pulling back: head, then shoulders, then the whole person
+   PICTURE Shahar's photo in a tall frame that zooms out as you scroll
+   COLOUR white page, ink black, one ink-blue accent
+   TYPE Hanken Grotesk light for the three lines
+   LAYOUT line on the left, photo on the right, pinned while scrolling; phone: line above photo */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#141416,#eeeeec);--soft:light-dark(#6b6d73,#9c9ea4);--sk:light-dark(#eceef1,#222327);--sk2:light-dark(#f6f7f9,#2b2c31);--rule:light-dark(#e6e7ea,#2a2b30);--acc:light-dark(#2348d8,#8ea6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:300;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding:8px max(5vw,16px)}
+nav .logo{margin-inline-end:auto;display:block;padding:6px 0}
+nav .logo img{width:clamp(170px,18vw,230px);height:auto;display:block}
+:root[data-theme=dark] nav .logo img{filter:invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav .logo img{filter:invert(1)}}
+nav a{text-decoration:none;color:var(--ink);padding:10px 0}
+nav a:hover,nav a:focus-visible{color:var(--acc)}
+nav a[aria-current]{color:var(--acc)}
+@media(max-width:480px){nav .wrap{gap:4px 12px;flex-wrap:nowrap}nav .logo img{width:112px}nav a{font-size:14px}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Shahar Berkovich, home"><img src="media/name.png" alt="Shahar Berkovich"></a>
+  <a href="index.html#film">Film</a><a href="index.html#series">Series</a><a href="index.html#nonogram">Book</a><a href="about.html" aria-current="page">About</a>
+</div></nav>
+
+<style>
+.scrolly{position:relative;height:360vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:center;padding:72px max(5vw,16px) 24px;max-width:1340px;margin:0 auto}
+.lines{display:grid;align-items:end;font-size:clamp(30px,4.4vw,58px)}
+.line{grid-area:1/1;margin:0;font-weight:300;line-height:1.1;letter-spacing:-.02em;opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.line.on{opacity:1;transform:none}
+.frame{position:relative;justify-self:center;height:min(78vh,820px);aspect-ratio:3/4;max-width:100%;overflow:visible;background:none}
+.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;opacity:0;transform-origin:50% 30%;will-change:opacity,transform}
+.shot:first-of-type{opacity:1}
+.sample{position:absolute;left:12px;bottom:10px;margin:0;font-size:13px;color:var(--soft)}
+.left{display:grid;gap:28px;align-content:center}
+.cta{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:inherit;font-size:17px;font-weight:600;cursor:pointer;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .45s ease,transform .45s ease,background .2s,color .2s}
+.cta svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cta.on{opacity:1;transform:none;pointer-events:auto}
+.cta:hover,.cta:focus-visible{background:var(--bg);color:var(--ink)}
+.socs{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 18px}
+.soc{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink)!important;text-decoration:none;font-weight:600;font-size:15px}
+.soc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.soc:hover,.soc:focus-visible{background:var(--ink);color:var(--bg)!important}
+.card{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(4px)}
+.card[hidden]{display:none}
+.cardin{position:relative;width:min(460px,100%);background:var(--bg);border:2px solid var(--ink);border-radius:14px;padding:32px 28px 24px;box-shadow:8px 10px 0 var(--ink)}
+.cardin h2{font-size:clamp(34px,5vw,44px);margin-bottom:10px}
+.who{margin:0 0 18px;color:var(--soft);font-size:15px;line-height:1.5}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+@media(max-width:760px){.left{gap:12px}.cta{min-height:46px;font-size:15px;padding:0 18px}}
+@media (prefers-reduced-motion:reduce){.cta{opacity:1;transform:none;pointer-events:auto}}
+.arrows{position:absolute;left:50%;bottom:18px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:0;color:var(--ink)}
+.arrows svg{width:30px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:opacity .45s ease,transform .45s ease,height .45s ease,margin .45s ease}
+.arrows svg:nth-child(1){opacity:.22}.arrows svg:nth-child(2){opacity:.5}.arrows svg:nth-child(3){opacity:1}
+.arrows svg.gone{opacity:0!important;height:0;transform:translateY(10px)}
+.arrows{animation:nudge 1.5s ease-in-out infinite}
+@keyframes nudge{0%,100%{translate:-50% 0}50%{translate:-50% 5px}}
+@media(max-width:760px){
+  .stage{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-items:start;gap:16px;padding-top:76px}
+  .lines{font-size:clamp(26px,7.4vw,36px)}
+  .frame{height:min(62vh,560px);height:min(62svh,560px)}
+  .arrows{bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){.scrolly{height:auto}.stage{position:static;height:auto}.lines{height:auto}.line{grid-area:auto;opacity:1;transform:none;margin-bottom:.4em}.arrows{display:none}.shot{position:relative;opacity:1;height:auto}}
+</style>
+<section class="scrolly" id="scrolly" aria-label="About Shahar">
+  <div class="stage">
+    <div class="left">
+    <div class="lines" aria-live="polite">
+      <p class="line on">A creative head…</p>
+      <p class="line">…but with a good head on my shoulders…</p>
+      <p class="line">Ready to hit the ground running.</p>
+    </div>
+      <button class="cta" id="cta" type="button" aria-haspopup="dialog" tabindex="-1">Contact me <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="frame" id="frame">
+      <img class="shot" src="media/about/1-head.webp" alt="Shahar, close-up, smiling" width="1500" height="2000">
+      <img class="shot" src="media/about/2-shoulders.webp" alt="Shahar, head and shoulders, mid-sentence" width="1500" height="2000">
+      <img class="shot" src="media/about/3-open_hands.webp" alt="Shahar, full body, arms open" width="1500" height="2000">
+    </div>
+    <div class="arrows" id="arrows" aria-hidden="true">
+      <svg viewBox="0 0 24 14"><path d="M3 3l9 8 9-8"/></svg>
+      <svg viewBox="0 0 24 14"><path d="M3 3l9 8 9-8"/></svg>
+      <svg viewBox="0 0 24 14"><path d="M3 3l9 8 9-8"/></svg>
+    </div>
+  </div>
+</section>
+
+<div class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="cardh" hidden>
+  <div class="cardin">
+    <button class="x" id="cardx" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="cardh">Let's talk.</h2>
+    <p class="who">Shahar Berkovich · Story artist<br>Sapir College, Israel · open to remote work</p>
+    <div class="socs">
+        <a class="soc" href="https://www.linkedin.com/in/shahar-berkovich/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12h18"/></svg><span>LinkedIn</span></a>
+        <a class="soc" href="https://www.instagram.com/shaharsmarker/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg><span>Instagram</span></a>
+    </div>
+  </div>
+</div>
+
+<style>
+.bio{border-top:1px solid var(--rule)}
+.bio .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px 56px;align-items:start}
+.bio h2{font-size:clamp(40px,6vw,72px)}
+.bio p{margin:0 0 14px;font-size:18px;max-width:36em}
+.bio .fine{font-size:14px;color:var(--soft);margin-top:28px}
+.bio a{color:var(--acc)}
+@media(max-width:760px){.bio .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band bio"><div class="wrap">
+  <h2>About</h2>
+  <div>
+    <p>I'm Shahar Berkovich, a story artist and fourth-year animation student at Sapir College.</p>
+    <p>I write, storyboard and animate my own films, and I write and illustrate my own stories.</p>
+    <div class="socs">
+        <a class="soc" href="https://www.linkedin.com/in/shahar-berkovich/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12h18"/></svg><span>LinkedIn</span></a>
+        <a class="soc" href="https://www.instagram.com/shaharsmarker/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg><span>Instagram</span></a>
+    </div>
+    <p><a href="index.html#film">See the work →</a></p>
+    <p class="fine">© 2026 Shahar Berkovich</p>
+  </div>
+</div></section>
+
+<script>
+{
+const sec=document.getElementById('scrolly'), shots=[...document.querySelectorAll('.shot')];
+const lines=[...document.querySelectorAll('.line')], arrows=[...document.querySelectorAll('#arrows svg')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cta=document.getElementById('cta'), card=document.getElementById('card');
+let back=null;
+const openCard=()=>{ back=document.activeElement; card.hidden=false; document.getElementById('cardx').focus(); };
+const closeCard=()=>{ card.hidden=true; if(back) back.focus(); };
+cta.addEventListener('click',openCard);
+document.getElementById('cardx').addEventListener('click',closeCard);
+card.addEventListener('click',e=>{ if(e.target===card) closeCard(); });
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&!card.hidden) closeCard(); });
+// Three beats. Each photo holds, then cross-fades into the next; a slight settle-in zoom while it is on screen.
+const fades=[[.3,.36],[.64,.7]];
+const clamp=v=>Math.min(1,Math.max(0,v));
+let cur=-1, raf=0;
+const render=()=>{
+  const r=sec.getBoundingClientRect(), span=r.height-innerHeight;
+  const p=clamp(-r.top/(span||1));
+  const t1=clamp((p-fades[0][0])/(fades[0][1]-fades[0][0])), t2=clamp((p-fades[1][0])/(fades[1][1]-fades[1][0]));
+  const op=[1-t1, t1*(1-t2), t2];
+  const local=[clamp(p/fades[0][1]), clamp((p-fades[0][0])/(fades[1][1]-fades[0][0])), clamp((p-fades[1][0])/(1-fades[1][0]))];
+  shots.forEach((el,i)=>{ el.style.opacity=op[i].toFixed(3); el.style.transform=`scale(${(1.06-.06*local[i]).toFixed(4)})`; });
+  const n=p<fades[0][1]-.06?0:p<fades[1][1]-.06?1:2;
+  if(n!==cur){ lines.forEach((l,i)=>l.classList.toggle('on',i===n)); cur=n; cta.classList.toggle('on',n===2); cta.tabIndex=n===2?0:-1; }
+  // Arrows count what is left: 3 at the start, one drops at each beat, the last goes when the scene ends.
+  const left=p>=.97?0:3-n;
+  arrows.forEach((a,i)=>a.classList.toggle('gone', i<3-left));
+};
+if(!reduce){ addEventListener('scroll',()=>{ cancelAnimationFrame(raf); raf=requestAnimationFrame(render); },{passive:true}); addEventListener('resize',render); render(); }
+}
+</script>
+</body>
+</html>

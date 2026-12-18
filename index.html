@@ -105,9 +105,30 @@ nav a:hover,nav a:focus-visible{color:var(--acc)}
 .copy{min-height:46px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .copy:hover,.copy:focus-visible{background:var(--ink);color:var(--bg)}
 </style>
+<style>
+/* Header links group + phone hamburger menu */
+nav .links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px}
+.burger{display:none;width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;margin-inline-start:4px}
+.burger span{display:block;width:22px;height:2px;background:currentColor;border-radius:2px;transition:transform .3s ease,opacity .2s}
+.burger span+span{margin-top:5px}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:600px){
+  nav .wrap{flex-wrap:nowrap!important;gap:8px!important}
+  nav .logo{flex:1 1 auto!important;padding:6px 0!important}
+  nav .logo img{width:132px!important}
+  .burger{display:flex}
+  nav .links{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:6px max(5vw,16px) 18px;background:var(--bg);border-bottom:1px solid var(--rule);box-shadow:0 18px 30px -22px rgba(0,0,0,.4);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .25s ease,transform .25s ease,visibility .25s}
+  nav.open .links{visibility:visible;opacity:1;transform:none}
+  nav .links a{font-size:24px!important;font-weight:300;padding:12px 0!important;border-bottom:1px solid var(--rule)}
+  nav .links a:last-child{border-bottom:0}
+}
+@media(max-width:600px) and (prefers-reduced-motion:reduce){nav .links{transition:none}}
+</style>
 <nav><div class="wrap">
   <button class="logo" id="replay" type="button" aria-label="Replay signature intro"><img src="media/name.png" alt="Shahar Berkovich"></button>
-  <a href="#film">Film</a><a href="#series">Series</a><a href="#nonogram">Book</a><a href="about.html">About</a><button class="navcta" type="button" data-contact data-magnet>Contact</button>
+  <div class="links" id="menu"><a href="#film">Film</a><a href="#series">Series</a><a href="#nonogram">Book</a><a href="#murals">Murals</a><a href="about.html">About</a></div><button class="navcta" type="button" data-contact data-magnet>Contact</button><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></nav>
 
 <style>
@@ -298,6 +319,55 @@ nav a:hover,nav a:focus-visible{color:var(--acc)}
 </div>
 
 <style>
+.murals{border-top:1px solid var(--rule)}
+.murals .head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:28px}
+.murals .label{font-size:14px;font-weight:600;color:var(--soft);margin:0 0 10px}
+.murals h2{font-size:clamp(40px,6vw,72px)}
+.murals .log{font-size:clamp(19px,2vw,22px);line-height:1.35;margin:0}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
+.mural{margin:0}
+.mural.wide{display:contents}.mural.wide>.shot{grid-column:1/-1;grid-row:1}.mural.wide>figcaption{grid-column:1;grid-row:2;margin-top:-16px}.mural.whale{grid-column:1;grid-row:3}.mural.dog{grid-column:2;grid-row:2/4;align-self:start;margin-top:-16px}
+.mural .shot img{aspect-ratio:auto;height:auto}
+.mural figcaption{margin-top:12px;max-width:44em}
+.mural h3{font-size:24px;font-weight:400;margin:0 0 4px}
+.mural .where{font-size:14px;font-weight:600;color:var(--soft);margin:0 0 6px}
+.mural p{margin:0;font-size:16px}
+@media(max-width:760px){.murals .head{grid-template-columns:1fr}.mgrid{grid-template-columns:1fr}.mural.wide>.shot,.mural.wide>figcaption,.mural.whale,.mural.dog{grid-column:auto;grid-row:auto;margin-top:0}.mural.wide>figcaption{margin-top:-16px}}
+</style>
+<section class="band murals" id="murals"><div class="wrap">
+  <div class="head">
+    <div><p class="label">Off the screen</p><h2>Murals</h2></div>
+    <p class="log">Characters at wall scale, painted for real places and the people who use them.</p>
+  </div>
+  <div class="mgrid">
+    <figure class="mural wide">
+      <button class="shot" type="button" data-i="0"><img src="media/murals/kaplan.jpg?v=36" alt="Mural on a shelter: Israel's landscapes from Mount Hermon to the Red Sea, with a smiling man standing in the middle, arms open" width="2400" height="946" loading="lazy"></button>
+      <figcaption>
+        <p class="where">Rocket shelter · Kaplan Medical Center, Rehovot · Volunteer project</p>
+        <h3>From the Hermon to the Red Sea</h3>
+        <p>Painted after October 7. The whole country on one wall: the snowy Hermon, the Sea of Galilee, the fields of the north, the Dead Sea, the Golden Dome in Jerusalem, the southern desert and the Red Sea, with one man standing in the middle, arms open.</p>
+      </figcaption>
+    </figure>
+    <figure class="mural whale">
+      <button class="shot" type="button" data-i="1"><img src="media/murals/whale.jpg?v=37" alt="A blue whale playing a guitar, painted on a white wall" width="2333" height="1591" loading="lazy"></button>
+      <figcaption>
+        <p class="where">Shelter for evacuated families · Rosh HaAyin · Volunteer project</p>
+        <h3>The Strumming Whale</h3>
+        <p>Painted after October 7 for families evacuated from their homes. The shelter doubles as a school music room, and the brief was simple: every painting should be about music. So the whale got a guitar.</p>
+      </figcaption>
+    </figure>
+    <figure class="mural dog">
+      <button class="shot" type="button" data-i="2"><img src="media/murals/pink-dog.jpg?v=39" alt="Graffiti of a pink dog in sunglasses inside a cardboard box, on a concrete wall" width="1698" height="1760" loading="lazy"></button>
+      <figcaption>
+        <p class="where">Graffiti · Concrete wall by Route 232</p>
+        <h3>Pink Dog</h3>
+        <p>Just a cool pink dog.</p>
+      </figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<style>
 footer{border-top:1px solid var(--rule)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 footer p{margin:0;color:var(--soft);font-size:14px}
@@ -397,6 +467,8 @@ const showLb=i=>{ const S=sets[setName]; li=((i%S.length)+S.length)%S.length; co
 function openLb(i,name='boards'){ setName=name; lastFocus=document.activeElement; showLb(i); lb.classList.add('open'); document.body.style.overflow='hidden'; document.getElementById('lbx').focus(); }
 const closeLb=()=>{ lb.classList.remove('open'); document.body.style.overflow=''; if(setName==='boards') jump(K+li); if(setName==='comic' && li!==bk) bkGo(li); if(lastFocus) lastFocus.focus(); };
 document.querySelectorAll('#series .shot').forEach(b=>b.addEventListener('click',()=>openLb(+b.dataset.i,'series')));
+sets.murals=[...document.querySelectorAll('#murals .shot img')].map(im=>({src:im.getAttribute('src'),alt:im.alt,cap:im.closest('figure').querySelector('h3').textContent}));
+document.querySelectorAll('#murals .shot').forEach(b=>b.addEventListener('click',()=>openLb(+b.dataset.i,'murals')));
 document.getElementById('lbx').addEventListener('click',closeLb);
 document.getElementById('lbp').addEventListener('click',()=>showLb(li-1));
 document.getElementById('lbn').addEventListener('click',()=>showLb(li+1));
@@ -494,6 +566,17 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   b.textContent= ok ? 'Copied ✓' : 'Select the address';
   setTimeout(()=>{ b.textContent=t; },1800);
 }));
+}
+</script>
+<script>
+{
+const nav=document.querySelector('nav'), b=document.getElementById('burger'), menu=document.getElementById('menu');
+const set=open=>{ nav.classList.toggle('open',open); b.setAttribute('aria-expanded',open); b.setAttribute('aria-label',open?'Close menu':'Menu'); };
+b.addEventListener('click',()=>set(!nav.classList.contains('open')));
+menu.addEventListener('click',e=>{ if(e.target.closest('a')) set(false); });
+document.addEventListener('click',e=>{ if(nav.classList.contains('open') && !nav.contains(e.target)) set(false); });
+addEventListener('keydown',e=>{ if(e.key==='Escape' && nav.classList.contains('open')){ set(false); b.focus(); } });
+addEventListener('resize',()=>{ if(innerWidth>600) set(false); });
 }
 </script>
 </body>
